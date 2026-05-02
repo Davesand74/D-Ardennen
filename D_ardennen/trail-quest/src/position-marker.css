@@ -1,0 +1,33 @@
+.tq-position-marker {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+.tq-position-marker .tq-position-halo,
+.tq-position-marker .tq-position-ring,
+.tq-position-marker .tq-position-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+.tq-position-marker .tq-position-halo {
+  width: 28px;
+  height: 28px;
+  background: #B0552B;
+  opacity: 0.2;
+  animation: pulse-soft 2s infinite;
+}
+.tq-position-marker .tq-position-ring {
+  width: 16px;
+  height: 16px;
+  background: #F2EAD0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.tq-position-marker .tq-position-dot {
+  width: 9px;
+  height: 9px;
+  background: #B0552B;
+}

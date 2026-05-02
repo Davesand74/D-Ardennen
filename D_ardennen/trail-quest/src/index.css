@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Greens — primary surface family */
+  --color-forest-light: #7a9670;
+  --color-forest: #5e7d5a;
+  --color-forest-deep: #3d5840;
+  --color-forest-shadow: #2c4030;
+  --color-moss: #5C7548;
+  --color-moss-deep: #3d4f30;
+  --color-fern: #A8C088;
+  --color-sage-text: #1f3320;
+
+  /* Parchments — notebook surface family */
+  --color-parchment: #F2EAD0;
+  --color-parchment-2: #FBF5E5;
+
+  /* Iron — rare accent, the Hoëgne's water */
+  --color-iron: #B0552B;
+  --color-iron-deep: #7a3a1c;
+  --color-sand: #E8B886;
+  --color-sand-light: #F2D4A8;
+
+  /* Neutrals */
+  --color-ink: #1f281a;
+  --color-slate: #5C5448;
+  --color-ash: #7a8268;
+  --color-shadow-deep: #15211a;
+
+  /* Typography */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Easing — wax stamp / fragment overshoot */
+  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    background: var(--color-forest-deep);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+  }
+}
+
+/* Signature animations — used sparingly, per spec */
+@keyframes wax-stamp {
+  0% { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+  80% { transform: scale(0.95) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes torn-reveal {
+  0% { transform: translateY(40px) rotate(-6deg) scale(0.7); opacity: 0; }
+  50% { transform: translateY(-8px) rotate(3deg) scale(1.05); opacity: 1; }
+  100% { transform: translateY(0) rotate(-2deg) scale(1); opacity: 1; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+@keyframes draw-route {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes slide-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+
+.anim-wax-stamp { animation: wax-stamp 700ms var(--ease-stamp); }
+.anim-torn-reveal { animation: torn-reveal 800ms var(--ease-stamp); }
+.anim-pulse-soft { animation: pulse-soft 2s infinite; }
+.anim-slide-up { animation: slide-up 400ms ease-out; }

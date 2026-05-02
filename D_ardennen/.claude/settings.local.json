@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"/c/Program Files/nodejs:$PATH\")",
+      "Bash(npm --version)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm audit *)",
+      "Bash(node scripts/parse-gpx.mjs)",
+      "Bash(npm run *)",
+      "Bash(echo \"PID=$!\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /tmp/tq-index.html -w \"HTTP %{http_code}\\\\nbytes: %{size_download}\\\\n\" http://localhost:5173/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} src/main.tsx\\\\n\" http://localhost:5173/src/main.tsx)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} src/App.tsx\\\\n\" http://localhost:5173/src/App.tsx)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} src/screens/MapScreen.tsx\\\\n\" http://localhost:5173/src/screens/MapScreen.tsx)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} src/data/route.ts\\\\n\" http://localhost:5173/src/data/route.ts)",
+      "Bash(kill -9 789)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(pkill -f \"node.*dev\")",
+      "Bash(curl -s -o /dev/null -w \"port 5173: HTTP %{http_code}\\\\n\" --connect-timeout 2 http://localhost:5173/)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(node scripts/make-icons.mjs)",
+      "PowerShell(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -ne '127.0.0.1' -and $_.PrefixOrigin -ne 'WellKnown' -and $_.IPAddress -notmatch '^169\\\\.254\\\\.' } | Select-Object IPAddress, InterfaceAlias | Format-Table -AutoSize)",
+      "Bash(curl -sk -o /tmp/tq-prod-index.html -w \"HTTP %{http_code}\\\\n\" https://localhost:4173/)",
+      "Bash(curl -sk -o /dev/null -w 'HTTP %{http_code} bytes=%{size_download}  __TRACKED_VAR__\\\\n' https://localhost:4173__TRACKED_VAR__)"
+    ]
+  }
+}
