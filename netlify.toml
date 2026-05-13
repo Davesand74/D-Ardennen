@@ -1,0 +1,38 @@
+# Netlify build config for Trail Quest.
+# The Vite app lives at D_ardennen/trail-quest/ inside this repo, not at the
+# repo root — `base` tells Netlify which folder to cd into before building.
+
+[build]
+  base    = "D_ardennen/trail-quest"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Pin Node so the Netlify image matches local dev. 20 LTS is current default.
+  NODE_VERSION = "20"
+
+# SPA fallback — single-page app, every route serves index.html.
+# Not strictly needed today (no client-side router) but harmless and
+# saves a 404 if you add one later.
+[[redirects]]
+  from   = "/*"
+  to    = "/index.html"
+  status = 200
+
+# Security + caching headers. The map and the route data are the heaviest
+# bundle parts — Vite hashes their filenames in the build, so we can safely
+# cache them aggressively.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Geolocation API needs HTTPS + a permissions policy that allows it.
+    # Netlify serves HTTPS by default. This header explicitly permits the
+    # browser to use geolocation in this origin (some browsers require it).
+    Permissions-Policy = "geolocation=(self)"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
